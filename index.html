@@ -1,20 +1,20 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LifePilot AI</title><meta name="theme-color" content="#07332e">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3efe4;color:#17302b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#04231f 0%,#07332e 35%,#0b5a4a 75%,#0e7a63 100%);background-attachment:fixed;color:#17302b;min-height:100vh}
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}50%{box-shadow:0 0 0 14px rgba(245,158,11,0)}}
 @keyframes swing{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
 @keyframes sheen{from{background-position:-200% 0}to{background-position:200% 0}}
-.hero{background:linear-gradient(135deg,#07332e,#0b5a4a 55%,#0e7a63);color:#fff;padding:22px 18px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero{background:transparent;color:#fff;padding:22px 18px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(30px);opacity:.55;animation:float 7s ease-in-out infinite}
 .hero:before{width:180px;height:180px;background:#f59e0b;right:-40px;top:-60px}.hero:after{width:150px;height:150px;background:#2dd4bf;left:-30px;bottom:-70px}
 .hero>*{position:relative;z-index:1}
 .logo{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f59e0b,#f97316);border-radius:28%;color:#fff;font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .wrap{max-width:860px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 6px 24px rgba(7,51,46,.08);animation:rise .5s both}
+.card{background:#fffaf0;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 6px 24px rgba(7,51,46,.08);animation:rise .5s both}
 input,select,textarea{width:100%;padding:12px;border:1.5px solid #d8d2c2;border-radius:12px;margin:6px 0;font-size:16px;background:#fffdf7}
 button{background:#0b5a4a;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer;transition:.15s}
 button:active{transform:scale(.95)}button:hover{transform:translateY(-1px)}
@@ -24,48 +24,74 @@ button.ghost{background:#e9e3d3;color:#17302b}button.amber{background:#f59e0b;co
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .stat{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px;text-align:center}
 .stat b{font-size:24px;display:block}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e3ddcc;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:50}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf0;border-top:1px solid #e3ddcc;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:50}
 nav button{background:none;color:#5b6b66;font-size:12px;padding:6px 10px;position:relative}
 nav button.on{color:#0b5a4a}nav button.on:after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;border-radius:50%;background:#f59e0b;transform:translateX(-50%)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee6d4}
 .small{font-size:13px;color:#63736d}.bar{height:10px;background:#eee6d4;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#0e7a63,#f59e0b,#0e7a63);background-size:200% 100%;animation:sheen 2.5s linear infinite;border-radius:99px;transition:width .8s}
 .modal{position:fixed;inset:0;background:rgba(4,30,26,.65);display:flex;align-items:center;justify-content:center;z-index:99;padding:18px}
-.modal .box{background:#fff;border-radius:24px;padding:26px;text-align:center;max-width:420px;width:100%;animation:pop .35s both}
+.modal .box{background:#fffaf0;border-radius:24px;padding:26px;text-align:center;max-width:420px;width:100%;animation:pop .35s both}
 .bell{font-size:56px;display:inline-block;animation:swing .6s ease-in-out infinite}
 .demo{border:2px dashed #f59e0b;background:#fff7e0;border-radius:14px;padding:14px;text-align:center;font-size:22px;font-weight:900;letter-spacing:4px}
 .hide{display:none!important}.mic-on{animation:pulse 1s infinite;background:#dc2626!important}
 .lang button{background:rgba(255,255,255,.15);padding:6px 12px}.lang button.on{background:#f59e0b;color:#231400}
+
+.authwrap{max-width:560px;margin:0 auto;padding:28px 18px 40px}
+.authtitle{color:#fff;font-size:42px;font-weight:900;letter-spacing:-.5px;margin:10px 0 6px;text-align:center}
+.authtitle span{color:#f5a623}
+.tagline{color:#d7efe6;text-align:center;font-size:16px;margin:0 0 22px}
+.seg{display:flex;background:#efe7d6;border-radius:16px;padding:5px;margin-bottom:18px}
+.seg button{flex:1;background:transparent;color:#5b6b66;border-radius:12px;padding:13px;font-size:16px}
+.seg button.on{background:#0b6b54;color:#fff;box-shadow:0 4px 14px rgba(11,90,74,.35)}
+.pills{display:flex;gap:10px;margin:14px 0}
+.pills button{flex:1;background:#fffdf7;color:#17302b;border:1.5px solid #d8d2c2;padding:13px 8px;font-size:15px}
+.pills button.on{border-color:#0b6b54;background:#eef7f1;box-shadow:inset 0 0 0 1px #0b6b54}
+label.lab{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;color:#40534d;margin:14px 0 2px}
+.phone{display:flex;gap:0;align-items:stretch}
+.phone .pre{display:flex;align-items:center;padding:0 14px;background:#f3eddc;border:1.5px solid #d8d2c2;border-right:0;border-radius:12px 0 0 12px;font-weight:800;color:#40534d;margin:6px 0}
+.phone input{border-radius:0 12px 12px 0}
+.bigbtn{width:100%;padding:16px;font-size:17px;border-radius:16px;background:#0b6b54;margin-top:16px}
+.authfoot{color:#d7efe6;text-align:center;margin-top:16px}
+.authfoot a{color:#f5a623;font-weight:800;cursor:pointer;text-decoration:underline}
+.card h3{color:#07332e}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div id="auth" class="wrap" style="padding-top:36px">
+<div id="auth" class="authwrap">
  <div style="text-align:center;animation:rise .6s both">
   <div class="logo" style="width:104px;height:104px;font-size:52px">🧭</div>
-  <h1 style="margin:12px 0 4px">LifePilot AI</h1>
-  <p class="small">Speak naturally. Organize your day. Stay in control.</p>
+  <h1 class="authtitle">LifePilot <span>AI</span></h1>
+  <p class="tagline">Your day, piloted — tasks, reminders, expenses, in your language.</p>
  </div>
- <div class="card">
-  <div style="text-align:center"><span class="chip on" id="tabMobile" onclick="authTab('mobile')">📱 Mobile OTP</span><span class="chip" id="tabEmail" onclick="authTab('email')">✉️ Email</span></div>
+ <div class="card" style="padding:22px">
+  <div class="seg"><button id="segSignup" class="on" onclick="authMode('signup')">Sign Up</button><button id="segLogin" onclick="authMode('login')">Login</button></div>
+  <h2 id="authHead" style="margin:4px 0 4px;font-size:26px">Create your account</h2>
+  <p class="small" id="authSub" style="font-size:15px">Mobile number + OTP, or email + password — jo easy lage.</p>
+  <div class="pills"><button id="tabMobile" class="on" onclick="authTab('mobile')">📱 Mobile + OTP</button><button id="tabEmail" onclick="authTab('email')">✉️ Email + Password</button></div>
   <div id="mobileBox">
-    <input id="mName" placeholder="Your name"><input id="mNum" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
-    <button style="width:100%" onclick="sendOtp()">Send OTP</button>
-    <div id="otpArea" class="hide"><div class="demo" id="demoOtp"></div><p class="small" style="text-align:center">DEMO OTP — real SMS (MSG91/Twilio) public launch se pehle connect hoga</p>
-    <input id="otpIn" inputmode="numeric" maxlength="6" placeholder="Enter OTP"><button class="amber" style="width:100%" onclick="verifyOtp()">Verify &amp; Login</button></div>
+    <div id="mNameRow"><label class="lab">YOUR NAME *</label><input id="mName" placeholder="e.g. Dee"></div>
+    <label class="lab">MOBILE NUMBER *</label>
+    <div class="phone"><div class="pre">IN +91</div><input id="mNum" inputmode="numeric" maxlength="10" placeholder="98765 43210"></div>
+    <button class="bigbtn" onclick="sendOtp()">📩 Send OTP</button>
+    <div id="otpArea" class="hide"><div class="demo" id="demoOtp" style="margin-top:14px"></div><p class="small" style="text-align:center">DEMO OTP — real SMS public launch se pehle connect hoga</p>
+    <label class="lab">OTP *</label><input id="otpIn" inputmode="numeric" maxlength="6" placeholder="Enter OTP"><button class="bigbtn amber" onclick="verifyOtp()">Verify &amp; Login</button></div>
   </div>
   <div id="emailBox" class="hide">
-    <input id="eName" placeholder="Your name (signup ke liye)"><input id="eMail" type="email" placeholder="Email"><input id="ePw" type="password" placeholder="Password (min 6)">
-    <button style="width:100%" onclick="emailAuth('signupEmail')">Sign Up</button>
-    <button class="ghost" style="width:100%;margin-top:8px" onclick="emailAuth('loginEmail')">Login</button>
+    <div id="eNameRow"><label class="lab">YOUR NAME *</label><input id="eName" placeholder="e.g. Dee"></div>
+    <label class="lab">EMAIL *</label><input id="eMail" type="email" placeholder="you@example.com">
+    <label class="lab">PASSWORD *</label><input id="ePw" type="password" placeholder="Password (min 6)">
+    <button class="bigbtn" id="emailBtn" onclick="emailGo()">Create account</button>
   </div>
   <p id="authMsg" class="small" style="text-align:center"></p>
  </div>
+ <p class="authfoot" id="authFoot">Pehle se account hai? <a onclick="authMode('login')">Login karo</a></p>
 </div>
 
 <div id="app" class="hide">
  <div class="hero">
   <div style="display:flex;justify-content:space-between;align-items:center">
    <div style="display:flex;gap:10px;align-items:center"><div class="logo" style="width:44px;height:44px;font-size:22px">🧭</div>
-   <div><b style="font-size:20px">LifePilot AI</b><div class="small" style="color:#cde8df" id="greet"></div></div></div>
+   <div><b style="font-size:22px;color:#fff">LifePilot <span style="color:#f5a623">AI</span></b><div class="small" style="color:#cde8df" id="greet"></div></div></div>
    <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="hi" onclick="setLang('hi')">हिन्दी</button><button data-l="mr" onclick="setLang('mr')">मराठी</button></div>
   </div>
   <div class="stats">
@@ -151,10 +177,18 @@ mr:{today:'आज',overdue:'थकबाकी',spent:'या महिन्य
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(action,body={}){const r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json','x-session':localStorage.getItem('lp_token')||''},body:JSON.stringify({action,...body})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error');return j;}
 function msg(t){document.getElementById('authMsg').textContent=t;}
+let mode='signup';
 function authTab(w){document.getElementById('mobileBox').classList.toggle('hide',w!=='mobile');document.getElementById('emailBox').classList.toggle('hide',w!=='email');tabMobile.classList.toggle('on',w==='mobile');tabEmail.classList.toggle('on',w==='email');}
+function authMode(m){mode=m;segSignup.classList.toggle('on',m==='signup');segLogin.classList.toggle('on',m==='login');
+ authHead.textContent=m==='signup'?'Create your account':'Welcome back';
+ authSub.textContent=m==='signup'?'Mobile number + OTP, or email + password — jo easy lage.':'Mobile number + OTP, or email + password se login karo.';
+ mNameRow.classList.toggle('hide',m!=='signup');eNameRow.classList.toggle('hide',m!=='signup');
+ emailBtn.textContent=m==='signup'?'Create account':'Login';
+ authFoot.innerHTML=m==='signup'?'Pehle se account hai? <a onclick="authMode(\'login\')">Login karo</a>':'Naya account banana hai? <a onclick="authMode(\'signup\')">Sign up karo</a>';}
+function emailGo(){emailAuth(mode==='signup'?'signupEmail':'loginEmail');}
 async function sendOtp(){try{const j=await api('requestOtp',{mobile:mNum.value,name:mName.value});otpArea.classList.remove('hide');demoOtp.textContent=j.demoOtp;msg('OTP bhej diya (demo screen par hai)');}catch(e){msg(e.message)}}
 async function verifyOtp(){try{const j=await api('verifyOtp',{mobile:mNum.value,otp:otpIn.value,name:mName.value});localStorage.setItem('lp_token',j.token);enter();}catch(e){msg(e.message)}}
-async function emailAuth(a){try{const j=await api(a,{email:eMail.value,password:ePw.value,name:eName.value});if(j.signup){msg('Signup ho gaya! Ab Login dabao.');}else{localStorage.setItem('lp_token',j.token);enter();}}catch(e){msg(e.message)}}
+async function emailAuth(a){try{const j=await api(a,{email:eMail.value,password:ePw.value,name:eName.value});if(j.signup){authMode('login');msg('Signup ho gaya! Ab Login karo.');}else{localStorage.setItem('lp_token',j.token);enter();}}catch(e){msg(e.message)}}
 async function logout(){await api('logout').catch(()=>{});localStorage.removeItem('lp_token');location.reload();}
 function page(p,btn){['home','tasks','money','family','more'].forEach(x=>document.getElementById('pg-'+x).classList.toggle('hide',x!==p));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));}
 async function enter(){auth.classList.add('hide');app.classList.remove('hide');await load();setInterval(checkReminders,30000);checkReminders();}
