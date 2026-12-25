@@ -78,6 +78,25 @@ h2.sec{font-size:23px;color:#17302b;margin:20px 2px 8px}
 .ringwrap{display:flex;align-items:center;gap:14px;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#07332e;color:#fff;padding:12px 20px;border-radius:999px;z-index:120;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:pop .3s both;max-width:92vw;text-align:center}
 .editbox{border:1.5px dashed #f5a623;background:#fffdf4;border-radius:16px;padding:12px;margin:8px 0;animation:rise .35s both}
+
+/* ---- Custom dropdown (replaces native select UI) ---- */
+.cdd{position:relative;margin:6px 0}
+.cdd-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fffdf7;color:#17302b;border:1.5px solid #d8d2c2;border-radius:12px;padding:12px 14px;font-size:16px;font-weight:600;text-align:left;box-shadow:none}
+.cdd-btn:hover{transform:none;border-color:#0b6b54}
+.cdd-btn:focus-visible{outline:3px solid rgba(245,166,35,.55);outline-offset:2px;border-color:#0b6b54}
+.cdd.open .cdd-btn{border-color:#0b6b54;box-shadow:0 0 0 3px rgba(11,107,84,.16);border-radius:12px 12px 0 0}
+.cdd-chev{color:#0b6b54;font-size:13px;transition:transform .25s;flex:none}
+.cdd.open .cdd-chev{transform:rotate(180deg)}
+.cdd-list{position:absolute;left:0;right:0;top:100%;z-index:80;background:#fffaf0;border:1.5px solid #0b6b54;border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 36px rgba(7,51,46,.22);max-height:264px;overflow:auto;padding:6px;transform-origin:top;animation:cddIn .22s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes cddIn{from{opacity:0;transform:translateY(-6px) scaleY(.96)}to{opacity:1;transform:none}}
+.cdd-opt{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:transparent;color:#17302b;border-radius:10px;padding:11px 12px;font-size:15.5px;font-weight:600;text-align:left}
+.cdd-opt:hover,.cdd-opt.active{background:#e7f3ec;transform:none}
+.cdd-opt.sel{background:#0b6b54;color:#fff}
+.cdd-opt.sel:hover,.cdd-opt.sel.active{background:#0e7a63}
+.cdd-opt .tick{color:#f5a623;font-weight:900}
+select.cdd-native{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important}
+.expgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.expgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -153,7 +172,7 @@ h2.sec{font-size:23px;color:#17302b;margin:20px 2px 8px}
    <div class="card"><h3>+ Add task</h3>
     <input id="tTitle" placeholder="Task title"><input id="tDue" type="datetime-local">
     <select id="tPri"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
-    <input id="tCat" placeholder="Category (Work, Bills...)">
+    <select id="tCat"><option>General</option><option>Work</option><option>Bills</option><option>Health</option><option>Family</option><option>Shopping</option><option>Travel</option><option>Other</option></select>
     <select id="tAssign"><option value="">Assign to (optional)</option></select>
     <select id="tRepeat"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
     <input id="tNotes" placeholder="Notes (optional)">
@@ -174,9 +193,13 @@ h2.sec{font-size:23px;color:#17302b;margin:20px 2px 8px}
    <div id="catBox"></div>
    <h2 class="sec">Add expense</h2>
    <div class="card">
-    <input id="xAmt" type="number" placeholder="Amount ₹"><input id="xCat" placeholder="Category (Groceries, Petrol...)">
-    <input id="xNote" placeholder="Note"><input id="xDate" type="date">
-    <button onclick="addExpense()">+ Add Expense</button></div>
+    <div class="expgrid">
+     <div><label class="lab">AMOUNT ₹ *</label><input id="xAmt" type="number" placeholder="450"></div>
+     <div><label class="lab">CATEGORY</label><select id="xCat"><option>Groceries</option><option>Food</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Entertainment</option><option>Petrol</option><option>Rent</option><option>Medicine</option><option>Other</option></select></div>
+     <div><label class="lab">DATE</label><input id="xDate" type="date"></div>
+     <div><label class="lab">NOTE</label><input id="xNote" placeholder="Note (optional)"></div>
+    </div>
+    <button class="bigbtn" onclick="addExpense()">+ Add expense</button></div>
    <h2 class="sec">History</h2>
    <div class="card"><div id="expList"></div></div>
   </section>
@@ -200,8 +223,8 @@ h2.sec{font-size:23px;color:#17302b;margin:20px 2px 8px}
     <label class="lab">DISPLAY NAME</label><input id="sName" placeholder="Display name">
     <label class="lab">LANGUAGE</label>
     <select id="sLang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
-    <label class="lab">CURRENCY</label><input id="sCurrency" value="INR">
-    <label class="lab">TIMEZONE</label><input id="sTz" value="Asia/Kolkata">
+    <label class="lab">CURRENCY</label><select id="sCurrency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select>
+    <label class="lab">TIMEZONE</label><select id="sTz"><option>Asia/Kolkata</option><option>Asia/Dubai</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option><option>UTC</option></select>
     <label class="lab">MONTHLY BUDGET ₹</label><input id="sBudget" type="number">
     <label class="lab">QUIET HOURS</label>
     <div style="display:flex;gap:8px"><input id="sQuietFrom" type="time" value="22:00"><input id="sQuietTo" type="time" value="07:00"></div>
@@ -333,7 +356,7 @@ function editItem(k,id){
   host.innerHTML=`<div class="editbox">
    <input id="et-title" value="${esc(t.title)}"><input id="et-due" type="datetime-local" value="${t.due?t.due.slice(0,16):''}">
    <select id="et-pri"><option ${t.priority==='low'?'selected':''}>low</option><option ${t.priority==='medium'?'selected':''}>medium</option><option ${t.priority==='high'?'selected':''}>high</option></select>
-   <input id="et-cat" value="${esc(t.category||'')}" placeholder="Category">
+   <select id="et-cat">${['General','Work','Bills','Health','Family','Shopping','Travel','Other'].concat(t.category&&!['General','Work','Bills','Health','Family','Shopping','Travel','Other'].includes(t.category)?[t.category]:[]).map(c=>`<option ${t.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
    <select id="et-repeat">${['none','daily','weekly','monthly'].map(r=>`<option ${t.repeat===r?'selected':''}>${r}</option>`).join('')}</select>
    <select id="et-assign"><option value="">Assign to (optional)</option>${S.family.map(f=>`<option ${t.assignee===f.name?'selected':''}>${esc(f.name)}</option>`).join('')}</select>
    <input id="et-notes" value="${esc(t.notes||'')}" placeholder="Notes">
@@ -465,6 +488,49 @@ async function checkReminders(){
  const due=S.reminders.filter(r=>!r.done&&!r.notifiedAt&&new Date(r.at)<=new Date());
  if(due.length){await api('markNotified',{ids:due.map(r=>r.id)}).catch(()=>{});due.forEach(r=>r.notifiedAt=Date.now());showAlert(due[0]);}
 }
+
+// ---- Custom dropdown component: every <select> gets styled UI, native stays source of truth ----
+function enhanceSelect(sel){
+ if(!sel||sel.dataset.cdd)return; sel.dataset.cdd='1';
+ const wrap=document.createElement('div');wrap.className='cdd';
+ sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);sel.classList.add('cdd-native');sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;
+ const btn=document.createElement('button');btn.type='button';btn.className='cdd-btn';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+ btn.innerHTML='<span class="cdd-label"></span><span class="cdd-chev">▼</span>';wrap.appendChild(btn);
+ const list=document.createElement('div');list.className='cdd-list hide';list.setAttribute('role','listbox');wrap.appendChild(list);
+ let active=-1;
+ const label=()=>{const o=sel.options[sel.selectedIndex];btn.querySelector('.cdd-label').textContent=o?o.textContent:'Select';};
+ const build=()=>{list.innerHTML='';[...sel.options].forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='cdd-opt'+(i===sel.selectedIndex?' sel':'')+(i===active?' active':'');b.setAttribute('role','option');b.setAttribute('aria-selected',i===sel.selectedIndex?'true':'false');
+   b.innerHTML='<span></span>'+(i===sel.selectedIndex?'<span class="tick">✓</span>':'');b.firstChild.textContent=o.textContent;
+   b.onclick=()=>choose(i);b.onmouseenter=()=>{active=i;paint();};list.appendChild(b);});};
+ const paint=()=>{[...list.children].forEach((el,i)=>el.classList.toggle('active',i===active));};
+ const open=()=>{document.querySelectorAll('.cdd.open').forEach(w=>{if(w!==wrap)w._cddClose&&w._cddClose();});active=sel.selectedIndex;build();list.classList.remove('hide');wrap.classList.add('open');btn.setAttribute('aria-expanded','true');};
+ const close=()=>{list.classList.add('hide');wrap.classList.remove('open');btn.setAttribute('aria-expanded','false');};
+ wrap._cddClose=close;
+ const choose=i=>{sel.selectedIndex=i;label();close();btn.focus();sel.dispatchEvent(new Event('change',{bubbles:true}));sel.dispatchEvent(new Event('input',{bubbles:true}));};
+ btn.onclick=()=>wrap.classList.contains('open')?close():open();
+ btn.onkeydown=e=>{
+   if(['Enter',' ','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();if(!wrap.classList.contains('open'))open();
+     if(e.key==='ArrowDown')active=Math.min(sel.options.length-1,active+1);
+     if(e.key==='ArrowUp')active=Math.max(0,active-1);
+     if((e.key==='Enter'||e.key===' ')&&active>=0&&list.dataset.armed){choose(active);return;}
+     list.dataset.armed='1';build();paint();if(list.children[active])list.children[active].scrollIntoView({block:'nearest'});}
+   else if(e.key==='Escape'){close();}
+   else if(e.key==='Home'&&wrap.classList.contains('open')){e.preventDefault();active=0;build();paint();}
+   else if(e.key==='End'&&wrap.classList.contains('open')){e.preventDefault();active=sel.options.length-1;build();paint();}
+ };
+ sel.addEventListener('change',label);
+ // programmatic value sets (render/settings) -> refresh label
+ const desc=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+ Object.defineProperty(sel,'value',{get(){return desc.get.call(sel);},set(v){desc.set.call(sel,v);label();},configurable:true});
+ new MutationObserver(()=>{label();if(wrap.classList.contains('open'))build();}).observe(sel,{childList:true});
+ label();
+}
+function enhanceAllSelects(root=document){root.querySelectorAll&&root.querySelectorAll('select:not([data-cdd])').forEach(enhanceSelect);}
+document.addEventListener('click',e=>{document.querySelectorAll('.cdd.open').forEach(w=>{if(!w.contains(e.target))w._cddClose();});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.cdd.open').forEach(w=>w._cddClose());});
+new MutationObserver(muts=>muts.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.tagName==='SELECT')enhanceSelect(n);else enhanceAllSelects(n);}}))).observe(document.body,{childList:true,subtree:true});
+enhanceAllSelects();
+
 $('xDate').value=new Date().toISOString().slice(0,10);
 if(localStorage.getItem('lp_token'))enter();else $('auth').classList.remove('hide');
 </script></body></html>
