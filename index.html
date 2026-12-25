@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LifePilot AI</title><meta name="theme-color" content="#07332e">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3efe4;color:#17302b}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}50%{box-shadow:0 0 0 14px rgba(245,158,11,0)}}
+@keyframes swing{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
+@keyframes sheen{from{background-position:-200% 0}to{background-position:200% 0}}
+.hero{background:linear-gradient(135deg,#07332e,#0b5a4a 55%,#0e7a63);color:#fff;padding:22px 18px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(30px);opacity:.55;animation:float 7s ease-in-out infinite}
+.hero:before{width:180px;height:180px;background:#f59e0b;right:-40px;top:-60px}.hero:after{width:150px;height:150px;background:#2dd4bf;left:-30px;bottom:-70px}
+.hero>*{position:relative;z-index:1}
+.logo{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f59e0b,#f97316);border-radius:28%;color:#fff;font-weight:900;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 6px 24px rgba(7,51,46,.08);animation:rise .5s both}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d8d2c2;border-radius:12px;margin:6px 0;font-size:16px;background:#fffdf7}
+button{background:#0b5a4a;color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer;transition:.15s}
+button:active{transform:scale(.95)}button:hover{transform:translateY(-1px)}
+button.ghost{background:#e9e3d3;color:#17302b}button.amber{background:#f59e0b;color:#231400}
+.chip{display:inline-block;padding:8px 14px;border-radius:999px;background:#e9e3d3;margin:4px;cursor:pointer;font-weight:600}
+.chip.on{background:#0b5a4a;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:12px;text-align:center}
+.stat b{font-size:24px;display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e3ddcc;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:50}
+nav button{background:none;color:#5b6b66;font-size:12px;padding:6px 10px;position:relative}
+nav button.on{color:#0b5a4a}nav button.on:after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;border-radius:50%;background:#f59e0b;transform:translateX(-50%)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee6d4}
+.small{font-size:13px;color:#63736d}.bar{height:10px;background:#eee6d4;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e7a63,#f59e0b,#0e7a63);background-size:200% 100%;animation:sheen 2.5s linear infinite;border-radius:99px;transition:width .8s}
+.modal{position:fixed;inset:0;background:rgba(4,30,26,.65);display:flex;align-items:center;justify-content:center;z-index:99;padding:18px}
+.modal .box{background:#fff;border-radius:24px;padding:26px;text-align:center;max-width:420px;width:100%;animation:pop .35s both}
+.bell{font-size:56px;display:inline-block;animation:swing .6s ease-in-out infinite}
+.demo{border:2px dashed #f59e0b;background:#fff7e0;border-radius:14px;padding:14px;text-align:center;font-size:22px;font-weight:900;letter-spacing:4px}
+.hide{display:none!important}.mic-on{animation:pulse 1s infinite;background:#dc2626!important}
+.lang button{background:rgba(255,255,255,.15);padding:6px 12px}.lang button.on{background:#f59e0b;color:#231400}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="auth" class="wrap" style="padding-top:36px">
+ <div style="text-align:center;animation:rise .6s both">
+  <div class="logo" style="width:104px;height:104px;font-size:52px">🧭</div>
+  <h1 style="margin:12px 0 4px">LifePilot AI</h1>
+  <p class="small">Speak naturally. Organize your day. Stay in control.</p>
+ </div>
+ <div class="card">
+  <div style="text-align:center"><span class="chip on" id="tabMobile" onclick="authTab('mobile')">📱 Mobile OTP</span><span class="chip" id="tabEmail" onclick="authTab('email')">✉️ Email</span></div>
+  <div id="mobileBox">
+    <input id="mName" placeholder="Your name"><input id="mNum" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+    <button style="width:100%" onclick="sendOtp()">Send OTP</button>
+    <div id="otpArea" class="hide"><div class="demo" id="demoOtp"></div><p class="small" style="text-align:center">DEMO OTP — real SMS (MSG91/Twilio) public launch se pehle connect hoga</p>
+    <input id="otpIn" inputmode="numeric" maxlength="6" placeholder="Enter OTP"><button class="amber" style="width:100%" onclick="verifyOtp()">Verify &amp; Login</button></div>
+  </div>
+  <div id="emailBox" class="hide">
+    <input id="eName" placeholder="Your name (signup ke liye)"><input id="eMail" type="email" placeholder="Email"><input id="ePw" type="password" placeholder="Password (min 6)">
+    <button style="width:100%" onclick="emailAuth('signupEmail')">Sign Up</button>
+    <button class="ghost" style="width:100%;margin-top:8px" onclick="emailAuth('loginEmail')">Login</button>
+  </div>
+  <p id="authMsg" class="small" style="text-align:center"></p>
+ </div>
+</div>
+
+<div id="app" class="hide">
+ <div class="hero">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <div style="display:flex;gap:10px;align-items:center"><div class="logo" style="width:44px;height:44px;font-size:22px">🧭</div>
+   <div><b style="font-size:20px">LifePilot AI</b><div class="small" style="color:#cde8df" id="greet"></div></div></div>
+   <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="hi" onclick="setLang('hi')">हिन्दी</button><button data-l="mr" onclick="setLang('mr')">मराठी</button></div>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="stToday">0</b><span data-t="today">Today</span></div>
+   <div class="stat"><b id="stOver">0</b><span data-t="overdue">Overdue</span></div>
+   <div class="stat"><b id="stSpend">₹0</b><span data-t="spent">Spent this month</span></div>
+  </div>
+ </div>
+ <div class="wrap" style="padding-bottom:110px">
+  <section id="pg-home">
+   <div class="card"><h3>🤖 <span data-t="assistant">AI Assistant</span></h3>
+    <p class="small" data-t="assHint">Type naturally — preview dikhega, confirm ke baad hi save hoga.</p>
+    <textarea id="cmd" rows="2" placeholder="Pay rent Friday and spent 450 on groceries"></textarea>
+    <button onclick="parseCmd()">✨ <span data-t="understand">Understand</span></button>
+    <button class="ghost" id="micBtn" onclick="voiceIn()">🎙️</button>
+    <div id="proposals"></div>
+   </div>
+   <div class="card"><h3>✨ <span data-t="smart">Smart plan for today</span></h3><div id="planBox" class="small"></div>
+    <button class="amber" onclick="smartPlan()">Plan my day</button>
+    <button class="ghost" onclick="speakBriefing()">🔊 <span data-t="listen">Listen briefing</span></button></div>
+   <div class="card"><h3>🔔 <span data-t="alerts">Reminder alerts</span></h3>
+    <button onclick="enableAlerts()">Enable reminder alerts</button> <button class="ghost" onclick="testAlert()">Test alert</button>
+    <p class="small">Alert sound — tap to choose &amp; hear:</p><div id="soundChips"></div>
+    <p class="small">Note: alert tab bajega jab LifePilot open ho. App band ho to phone push ke liye native app lagega.</p></div>
+   <div class="card"><h3 data-t="coming">Coming up</h3><div id="coming"></div></div>
+  </section>
+  <section id="pg-tasks" class="hide">
+   <div class="card"><h3><span class="logo" style="width:28px;height:28px;font-size:14px;vertical-align:middle">🧭</span> Tasks &amp; Reminders</h3>
+    <input id="tTitle" placeholder="Task title"><input id="tDue" type="datetime-local">
+    <select id="tPri"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+    <input id="tCat" placeholder="Category (Work, Bills...)"><input id="tAssign" placeholder="Assign to (family member)">
+    <select id="tRepeat"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+    <button onclick="addTask()">+ Add Task</button>
+    <hr><input id="rTitle" placeholder="Reminder title"><input id="rAt" type="datetime-local">
+    <select id="rRepeat"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+    <button class="amber" onclick="addReminder()">⏰ Add Reminder</button></div>
+   <div class="card"><h3>All tasks</h3><div id="taskList"></div><h3>Reminders</h3><div id="remList"></div></div>
+  </section>
+  <section id="pg-money" class="hide">
+   <div class="card"><h3><span class="logo" style="width:28px;height:28px;font-size:14px;vertical-align:middle">🧭</span> Money</h3>
+    <div id="budgetBox"></div>
+    <input id="xAmt" type="number" placeholder="Amount ₹"><input id="xCat" placeholder="Category (Groceries, Petrol...)">
+    <input id="xNote" placeholder="Note"><input id="xDate" type="date">
+    <button onclick="addExpense()">+ Add Expense</button></div>
+   <div class="card"><h3>Category breakdown</h3><div id="catBox"></div><h3>History</h3><div id="expList"></div></div>
+  </section>
+  <section id="pg-family" class="hide">
+   <div class="card"><h3><span class="logo" style="width:28px;height:28px;font-size:14px;vertical-align:middle">🧭</span> Family</h3>
+    <input id="fName" placeholder="Family member name"><button onclick="addFamily()">+ Add Member</button><div id="famList"></div></div>
+  </section>
+  <section id="pg-more" class="hide">
+   <div class="card"><h3>⭐ LifePilot Premium</h3><p><b>₹149/month</b> — voice assistant, family sharing, smart planning.</p>
+    <p class="small">Pilot mode: abhi payment nahi lega. Gateway public launch se pehle connect hoga.</p>
+    <button class="amber" onclick="setPlan()">Try Premium (pilot)</button></div>
+   <div class="card"><h3><span class="logo" style="width:28px;height:28px;font-size:14px;vertical-align:middle">🧭</span> Profile &amp; Settings</h3>
+    <div id="acct" class="small"></div>
+    <input id="sName" placeholder="Display name"><label class="small">Monthly budget ₹</label><input id="sBudget" type="number">
+    <button onclick="saveSettings()">Save settings</button>
+    <hr><button class="ghost" onclick="exportData()">⬇ Export data (JSON)</button>
+    <button class="ghost" onclick="if(confirm('Saara data delete?'))api('deleteAll').then(load)">Delete all data</button>
+    <button class="ghost" onclick="if(confirm('Account delete?'))api('deleteAccount').then(()=>{localStorage.removeItem('lp_token');location.reload()})">Delete account</button>
+    <hr><button onclick="logout()">Logout</button></div>
+  </section>
+ </div>
+ <nav>
+  <button data-p="home" class="on" onclick="page('home',this)">🏠<br>Home</button>
+  <button data-p="tasks" onclick="page('tasks',this)">✅<br>Tasks</button>
+  <button data-p="money" onclick="page('money',this)">💰<br>Money</button>
+  <button data-p="family" onclick="page('family',this)">👨‍👩‍👧<br>Family</button>
+  <button data-p="more" onclick="page('more',this)">⚙️<br>More</button>
+ </nav>
+</div>
+<div id="alertModal" class="modal hide"><div class="box">
+ <div class="bell">⏰</div><h2 id="alertTitle"></h2><p class="small" id="alertTime"></p>
+ <button onclick="alertDone()">✅ Done</button> <button class="amber" onclick="alertSnooze(10)">Snooze 10m</button>
+ <button class="ghost" onclick="alertSnooze(60)">Snooze 1h</button> <button class="ghost" onclick="closeAlert()">Dismiss</button>
+</div></div>
+<script>
+let S={user:null,tasks:[],reminders:[],expenses:[],family:[]},lang='en',alertRem=null,alertTimer=null,props=[];
+const T={en:{today:'Today',overdue:'Overdue',spent:'Spent this month',assistant:'AI Assistant',assHint:'Type naturally — preview first, saves only after you confirm.',understand:'Understand',smart:'Smart plan for today',listen:'Listen briefing',alerts:'Reminder alerts',coming:'Coming up',edit:'Edit'},
+hi:{today:'आज',overdue:'बाकी',spent:'इस महीने खर्च',assistant:'AI सहायक',assHint:'स्वाभाविक रूप से लिखो — पहले preview, confirm के बाद ही save होगा।',understand:'समझो',smart:'आज का स्मार्ट प्लान',listen:'सुनो — briefing',alerts:'रिमाइंडर अलर्ट',coming:'आने वाला',edit:'बदलो'},
+mr:{today:'आज',overdue:'थकबाकी',spent:'या महिन्यात खर्च',assistant:'AI सहाय्यक',assHint:'नैसर्गिक लिहा — आधी preview, confirm नंतरच save होईल.',understand:'समजून घे',smart:'आजचा स्मार्ट प्लॅन',listen:'ऐका — briefing',alerts:'रिमाइंडर अलर्ट',coming:'पुढे येणारे',edit:'बदला'}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(action,body={}){const r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json','x-session':localStorage.getItem('lp_token')||''},body:JSON.stringify({action,...body})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error');return j;}
+function msg(t){document.getElementById('authMsg').textContent=t;}
+function authTab(w){document.getElementById('mobileBox').classList.toggle('hide',w!=='mobile');document.getElementById('emailBox').classList.toggle('hide',w!=='email');tabMobile.classList.toggle('on',w==='mobile');tabEmail.classList.toggle('on',w==='email');}
+async function sendOtp(){try{const j=await api('requestOtp',{mobile:mNum.value,name:mName.value});otpArea.classList.remove('hide');demoOtp.textContent=j.demoOtp;msg('OTP bhej diya (demo screen par hai)');}catch(e){msg(e.message)}}
+async function verifyOtp(){try{const j=await api('verifyOtp',{mobile:mNum.value,otp:otpIn.value,name:mName.value});localStorage.setItem('lp_token',j.token);enter();}catch(e){msg(e.message)}}
+async function emailAuth(a){try{const j=await api(a,{email:eMail.value,password:ePw.value,name:eName.value});if(j.signup){msg('Signup ho gaya! Ab Login dabao.');}else{localStorage.setItem('lp_token',j.token);enter();}}catch(e){msg(e.message)}}
+async function logout(){await api('logout').catch(()=>{});localStorage.removeItem('lp_token');location.reload();}
+function page(p,btn){['home','tasks','money','family','more'].forEach(x=>document.getElementById('pg-'+x).classList.toggle('hide',x!==p));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));}
+async function enter(){auth.classList.add('hide');app.classList.remove('hide');await load();setInterval(checkReminders,30000);checkReminders();}
+async function load(){try{const j=await api('getState');S=j;lang=j.user.settings.language||'en';render();}catch(e){localStorage.removeItem('lp_token');}}
+function fmtDate(d){return d?new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';}
+function countUp(el,val,prefix=''){let s=null;function f(ts){if(!s)s=ts;const p=Math.min(1,(ts-s)/700);el.textContent=prefix+Math.round(val*p).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+function render(){
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]||e.textContent);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ greet.textContent='Namaskar, '+(S.user.name||'')+' · '+(S.user.plan==='premium'?'⭐ Premium':'Free');
+ const today=new Date().toDateString();
+ const open=S.tasks.filter(t=>!t.done);
+ countUp(stToday,open.filter(t=>t.due&&new Date(t.due).toDateString()===today).length);
+ countUp(stOver,open.filter(t=>t.due&&new Date(t.due)<new Date()&&new Date(t.due).toDateString()!==today).length);
+ const m=new Date().toISOString().slice(0,7);
+ const spent=S.expenses.filter(e=>e.date.startsWith(m)).reduce((a,e)=>a+e.amountPaise,0)/100;
+ countUp(stSpend,spent,'₹');
+ const items=[...open.map(t=>({k:'task',...t,when:t.due})),...S.reminders.filter(r=>!r.done).map(r=>({k:'rem',...r,when:r.at}))].sort((a,b)=>(a.when||'9999')<(b.when||'9999')?-1:1).slice(0,8);
+ coming.innerHTML=items.length?items.map(i=>`<div class="row"><div>${i.k==='rem'?'⏰':'✅'} <b>${esc(i.title)}</b><div class="small">${esc(i.category||'')} ${fmtDate(i.when)} ${i.assignee?'· '+esc(i.assignee):''}</div></div><button class="ghost" onclick="editItem('${i.k}','${i.id}')">✎ ${T[lang].edit}</button></div>`).join(''):'<p class="small">Kuch nahi hai. Assistant me type karke add karo!</p>';
+ taskList.innerHTML=S.tasks.map(t=>`<div class="row"><div><input type="checkbox" style="width:auto" ${t.done?'checked':''} onchange="api('toggleTask',{id:'${t.id}'}).then(load)"> <b style="${t.done?'text-decoration:line-through':''}">${esc(t.title)}</b><div class="small">${esc(t.category)} · ${t.priority} ${fmtDate(t.due)} ${t.assignee?'· '+esc(t.assignee):''}</div></div><span><button class="ghost" onclick="editItem('task','${t.id}')">✎ ${T[lang].edit}</button> <button class="ghost" onclick="api('deleteTask',{id:'${t.id}'}).then(load)">🗑</button></span></div>`).join('')||'<p class="small">No tasks</p>';
+ remList.innerHTML=S.reminders.filter(r=>!r.done).map(r=>`<div class="row"><div>⏰ <b>${esc(r.title)}</b><div class="small">${fmtDate(r.at)} ${r.repeat!=='none'?'· '+r.repeat:''}</div></div><span><button class="ghost" onclick="editItem('rem','${r.id}')">✎ ${T[lang].edit}</button> <button class="ghost" onclick="api('deleteReminder',{id:'${r.id}'}).then(load)">🗑</button></span></div>`).join('')||'<p class="small">No reminders</p>';
+ const budget=S.user.settings.budget||30000,pct=Math.min(100,spent/budget*100);
+ budgetBox.innerHTML=`<p>Is mahine <b>₹${spent.toLocaleString('en-IN')}</b> / ₹${budget.toLocaleString('en-IN')} budget</p><div class="bar"><i style="width:${pct}%"></i></div>`;
+ const cats={};S.expenses.filter(e=>e.date.startsWith(m)).forEach(e=>cats[e.category]=(cats[e.category]||0)+e.amountPaise/100);
+ catBox.innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><b>₹${v.toLocaleString('en-IN')}</b></div><div class="bar"><i style="width:${spent?v/spent*100:0}%"></i></div>`).join('')||'<p class="small">No expenses</p>';
+ expList.innerHTML=S.expenses.slice(0,30).map(e=>`<div class="row"><div><b>₹${(e.amountPaise/100).toLocaleString('en-IN')}</b> ${esc(e.category)}<div class="small">${e.date} ${esc(e.note)}</div></div><button class="ghost" onclick="api('deleteExpense',{id:'${e.id}'}).then(load)">🗑</button></div>`).join('');
+ famList.innerHTML=S.family.map(f=>`<div class="row"><span>👤 ${esc(f.name)}</span><button class="ghost" onclick="api('deleteFamily',{id:'${f.id}'}).then(load)">🗑</button></div>`).join('')||'<p class="small">Family member add karo, tasks assign kar sakte ho.</p>';
+ acct.innerHTML=`<div class="logo" style="width:28px;height:28px;font-size:14px;vertical-align:middle">🧭</div> ${esc(S.user.name)} ${esc(S.user.mobile||S.user.email)} · ${S.user.plan}`;
+ sName.value=S.user.name||'';sBudget.value=budget;
+ renderSounds();
+}
+function editItem(k,id){
+ page('tasks');
+ if(k==='task'){const t=S.tasks.find(x=>x.id===id);tTitle.value=t.title;tDue.value=t.due?t.due.slice(0,16):'';tPri.value=t.priority;tCat.value=t.category;tAssign.value=t.assignee||'';tRepeat.value=t.repeat||'none';tTitle.dataset.edit=id;}
+ else{const r=S.reminders.find(x=>x.id===id);rTitle.value=r.title;rAt.value=r.at?r.at.slice(0,16):'';rRepeat.value=r.repeat||'none';rTitle.dataset.edit=id;}
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+async function addTask(){await api('saveTask',{id:tTitle.dataset.edit||'',title:tTitle.value,due:tDue.value?new Date(tDue.value).toISOString():'',priority:tPri.value,category:tCat.value,assignee:tAssign.value,repeat:tRepeat.value});tTitle.value='';delete tTitle.dataset.edit;load();}
+async function addReminder(){if(!rAt.value)return alert('Time chuno');await api('saveReminder',{id:rTitle.dataset.edit||'',title:rTitle.value,at:new Date(rAt.value).toISOString(),repeat:rRepeat.value});rTitle.value='';delete rTitle.dataset.edit;load();}
+async function addExpense(){await api('saveExpense',{amount:Number(xAmt.value),category:xCat.value,note:xNote.value,date:xDate.value});xAmt.value='';load();}
+async function addFamily(){await api('addFamily',{name:fName.value});fName.value='';load();}
+async function saveSettings(){await api('saveSettings',{name:sName.value,settings:{budget:Number(sBudget.value)||30000}});load();}
+async function setPlan(){await api('saveSettings',{plan:'premium'});load();alert('Premium pilot on hai ⭐ Payment launch par connect hoga.');}
+async function setLang(l){lang=l;await api('saveSettings',{settings:{language:l}});render();}
+function exportData(){const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lifepilot-export.json';a.click();}
+// ---- AI parse (rule-based) ----
+function parseCmd(){
+ const text=cmd.value.trim();if(!text)return;props=[];
+ const parts=text.split(/\band\b|aur|,/i).map(s=>s.trim()).filter(Boolean);
+ for(const p of parts){
+  const amt=p.match(/(?:spent|kharcha|diya|dala|paid|₹|rs\.?)\s*(\d[\d,]*)/i)||p.match(/(\d[\d,]*)\s*(?:ka|ki|rupees|₹)/i);
+  if(amt&&/spent|kharcha|dala|diya|paid|petrol|groceries|kharid/i.test(p)){
+    const cat=/petrol|fuel/i.test(p)?'Petrol':/grocer|sabzi|kirana/i.test(p)?'Groceries':/rent/i.test(p)?'Rent':'Other';
+    props.push({type:'expense',amount:Number(amt[1].replace(/,/g,'')),category:cat,note:p});continue;}
+  const isRem=/remind|yaad|medicine|dawai/i.test(p);
+  let due=new Date();due.setHours(9,0,0,0);
+  if(/tomorrow|kal/i.test(p))due.setDate(due.getDate()+1);
+  const tm=p.match(/(\d{1,2})\s*(am|pm|baje)/i);if(tm){let h=Number(tm[1]);if(/pm/i.test(tm[2])&&h<12)h+=12;due.setHours(h,0,0,0);}
+  const days=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+  days.forEach((d,i)=>{if(new RegExp(d,'i').test(p)){const diff=(i-due.getDay()+7)%7||7;due.setDate(due.getDate()+diff);}});
+  const title=p.replace(/remind me|yaad dilana|add task:?/i,'').trim();
+  props.push(isRem?{type:'reminder',title,at:due.toISOString()}:{type:'task',title,due:due.toISOString(),priority:/high|urgent/i.test(p)?'high':'medium',category:/rent|bill/i.test(p)?'Bills':'General'});
+ }
+ proposals.innerHTML=props.map((p,i)=>`<div class="row"><span>${p.type==='expense'?'💰 ₹'+p.amount+' '+esc(p.category):p.type==='reminder'?'⏰ '+esc(p.title)+' · '+fmtDate(p.at):'✅ '+esc(p.title)+' · '+fmtDate(p.due)}</span></div>`).join('')
+  +'<button class="amber" onclick="confirmProps()">✔ Confirm &amp; Save</button> <button class="ghost" onclick="proposals.innerHTML=\'\'">Cancel</button>';
+}
+async function confirmProps(){for(const p of props){if(p.type==='expense')await api('saveExpense',p);else if(p.type==='reminder')await api('saveReminder',p);else await api('saveTask',p);}proposals.innerHTML='<p class="small">✅ Saved '+props.length+' items</p>';cmd.value='';load();}
+function smartPlan(){
+ const open=S.tasks.filter(t=>!t.done).sort((a,b)=>({high:0,medium:1,low:2}[a.priority]-{high:0,medium:1,low:2}[b.priority]));
+ planBox.innerHTML=open.length?open.map((t,i)=>`<div class="row"><span>${i+1}. <b>${esc(t.title)}</b></span><span class="small">${t.priority} ${fmtDate(t.due)}</span></div>`).join(''):'Aaj koi open task nahi. 🎉';
+}
+function briefingText(){
+ const open=S.tasks.filter(t=>!t.done).length,rem=S.reminders.filter(r=>!r.done).length;
+ const m=new Date().toISOString().slice(0,7),spent=S.expenses.filter(e=>e.date.startsWith(m)).reduce((a,e)=>a+e.amountPaise,0)/100;
+ if(lang==='hi')return `नमस्कार ${S.user.name||''}। आज ${open} काम बाकी हैं, ${rem} रिमाइंडर हैं। इस महीने अब तक ${spent} रुपये खर्च हुए हैं।`;
+ if(lang==='mr')return `नमस्कार ${S.user.name||''}. आज ${open} कामे बाकी आहेत, ${rem} रिमाइंडर आहेत. या महिन्यात आतापर्यंत ${spent} रुपये खर्च झाले आहेत.`;
+ return `Hello ${S.user.name||''}. You have ${open} open tasks and ${rem} reminders. You have spent ${spent} rupees this month.`;
+}
+function speakBriefing(){
+ const u=new SpeechSynthesisUtterance(briefingText());
+ const code=lang==='hi'?'hi-IN':lang==='mr'?'mr-IN':'en-IN';u.lang=code;
+ const vs=speechSynthesis.getVoices();
+ u.voice=vs.find(v=>v.lang===code)||vs.find(v=>v.lang.startsWith(code.slice(0,2)))||(lang==='mr'?vs.find(v=>v.lang.startsWith('hi')):null)||null;
+ speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+function voiceIn(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert('Voice input is browser me nahi hai, Chrome try karo');
+ const r=new SR();r.lang=lang==='hi'?'hi-IN':lang==='mr'?'mr-IN':'en-IN';
+ micBtn.classList.add('mic-on');
+ r.onresult=e=>{cmd.value=e.results[0][0].transcript;parseCmd();};
+ r.onend=()=>micBtn.classList.remove('mic-on');r.start();
+}
+// ---- Alert sounds ----
+const SOUNDS=[['beep','Classic beep'],['chime','Gentle chime'],['bell','Temple bell'],['tune','Ringtone tune'],['alarm','Loud alarm'],['vibration','📳 Vibration only'],['silent','🔇 Silent']];
+function renderSounds(){const cur=S.user.settings.alertSound||'beep';soundChips.innerHTML=SOUNDS.map(([k,n])=>`<span class="chip ${k===cur?'on':''}" onclick="chooseSound('${k}')">${n}</span>`).join('');}
+async function chooseSound(k){await api('saveSettings',{settings:{alertSound:k}});S.user.settings.alertSound=k;renderSounds();playSound(k);}
+function tone(f,t0,dur,type='sine',gain=.25){const ctx=playSound.ctx||(playSound.ctx=new(window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(gain,ctx.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t0+dur);o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+t0);o.stop(ctx.currentTime+t0+dur);}
+function playSound(k){
+ if(k==='silent')return;
+ if(navigator.vibrate)navigator.vibrate(k==='vibration'?[300,150,300,150,500]:[200,100,200]);
+ if(k==='vibration')return;
+ try{
+  if(k==='beep'){tone(880,0,.25,'square');tone(880,.35,.25,'square');}
+  else if(k==='chime'){[659,784,988].forEach((f,i)=>tone(f,i*.22,.6));}
+  else if(k==='bell'){[1568,2093,1568].forEach((f,i)=>tone(f,i*.4,1.1,'sine',.3));}
+  else if(k==='tune'){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.18,.3,'triangle',.3));}
+  else if(k==='alarm'){for(let i=0;i<4;i++)tone(1200,i*.3,.22,'sawtooth',.35);}
+ }catch(e){}
+}
+function enableAlerts(){if('Notification'in window)Notification.requestPermission();alert('Alerts on! Reminder time par LifePilot open rakho.');}
+function showAlert(r){alertRem=r;alertTitle.textContent=r.title;alertTime.textContent=fmtDate(r.at);alertModal.classList.remove('hide');
+ const k=S.user.settings.alertSound||'beep';playSound(k);
+ clearInterval(alertTimer);alertTimer=setInterval(()=>playSound(k),6000);
+ if('Notification'in window&&Notification.permission==='granted')new Notification('⏰ LifePilot AI',{body:r.title});}
+function closeAlert(){alertModal.classList.add('hide');clearInterval(alertTimer);}
+async function alertDone(){if(alertRem&&alertRem.id!=='test')await api('reminderDone',{id:alertRem.id});closeAlert();load();}
+async function alertSnooze(m){if(alertRem&&alertRem.id!=='test')await api('reminderSnooze',{id:alertRem.id,mins:m});closeAlert();load();}
+function testAlert(){showAlert({id:'test',title:'Test reminder — medicine time!',at:new Date().toISOString()});}
+async function checkReminders(){
+ const due=S.reminders.filter(r=>!r.done&&!r.notifiedAt&&new Date(r.at)<=new Date());
+ if(due.length){await api('markNotified',{ids:due.map(r=>r.id)}).catch(()=>{});due.forEach(r=>r.notifiedAt=Date.now());showAlert(due[0]);}
+}
+xDate.value=new Date().toISOString().slice(0,10);
+if(localStorage.getItem('lp_token'))enter();
+</script></body></html>
