@@ -8,6 +8,7 @@
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}50%{box-shadow:0 0 0 14px rgba(220,38,38,0)}}
 @keyframes swing{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
 @keyframes sheen{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(245,166,35,.55)}50%{box-shadow:0 0 34px 6px rgba(245,166,35,.55)}}
 .authbg{background:linear-gradient(160deg,#04231f,#07332e 40%,#0b5a4a 80%,#0e7a63);min-height:100vh}
 .hero{background:linear-gradient(150deg,#04231f,#07332e 45%,#0b5a4a 85%,#0e7a63);color:#fff;padding:20px 18px 24px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
@@ -16,6 +17,7 @@
 .hero>*{position:relative;z-index:1}
 .logo{display:inline-flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#12836b,#07332e 75%);border:2px solid #f5a623;border-radius:50%;color:#f5a623;font-weight:900;box-shadow:0 6px 18px rgba(7,51,46,.35);flex:none}
 .wrap{max-width:860px;margin:0 auto;padding:6px 16px 118px}
+.hero-inner{max-width:860px;margin:0 auto}
 .card{background:#fffaf0;border:1px solid #f0e7d2;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 6px 24px rgba(7,51,46,.07);animation:rise .5s both}
 .card h3{color:#07332e;margin:2px 0 10px}
 input,select,textarea{width:100%;padding:12px;border:1.5px solid #d8d2c2;border-radius:12px;margin:6px 0;font-size:16px;background:#fffdf7;color:#17302b}
@@ -26,10 +28,10 @@ button.ghost{background:#efe8d6;color:#17302b}button.amber{background:#f5a623;co
 .chip.on{background:#0b6b54;color:#fff;border-color:#0b6b54}
 .chip .play{font-size:11px;opacity:.85}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.stat{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:12px;text-align:center}
+.stat{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:12px;text-align:left}
 .stat b{font-size:25px;display:block}.stat span{font-size:12.5px;color:#d7efe6}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf0;border-top:1px solid #e8e0ca;display:flex;justify-content:space-around;padding:7px 0 calc(7px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -4px 18px rgba(7,51,46,.07)}
-nav button{background:none;color:#5b6b66;font-size:12.5px;padding:5px 12px;position:relative;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf0;border-top:1px solid #e8e0ca;display:flex;justify-content:center;gap:clamp(2px,4vw,56px);padding:7px 0 calc(7px + env(safe-area-inset-bottom));z-index:50;box-shadow:0 -4px 18px rgba(7,51,46,.07)}
+nav button{background:none;color:#5b6b66;font-size:12.5px;padding:5px 12px;flex:0 1 150px;position:relative;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button svg{width:23px;height:23px}
 nav button.on{color:#0b6b54;font-weight:800}
 nav button.on svg{animation:pop .35s both}
@@ -63,7 +65,7 @@ label.lab{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;color
 .pagehead{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 2px;animation:rise .45s both}
 .pagehead .brand{display:flex;gap:9px;align-items:center;font-size:19px;font-weight:900;color:#17302b}
 .pagepill{background:#fffaf0;border:1.5px solid #e8e0ca;color:#63736d;font-weight:700;font-size:13.5px;padding:6px 15px;border-radius:999px}
-.spentcard{background:linear-gradient(135deg,#07332e,#0b5a4a 60%,#0e7a63);color:#fff;border-radius:22px;padding:20px;margin:14px 0;position:relative;overflow:hidden;animation:rise .5s both;box-shadow:0 12px 28px rgba(7,51,46,.28)}
+.spentcard{background:linear-gradient(135deg,#07332e,#0b5a4a 60%,#0e7a63);color:#fff;border-radius:22px;padding:20px;margin:14px 0;position:relative;overflow:hidden;animation:rise .5s both;box-shadow:0 18px 38px rgba(7,51,46,.34),0 4px 10px rgba(7,51,46,.18);animation:rise .5s both,floatCard 5s ease-in-out 0.6s infinite}
 .spentcard:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:#f5a623;filter:blur(55px);opacity:.45;right:-60px;top:-70px;animation:float 8s ease-in-out infinite}
 .spentcard>*{position:relative}
 .spentcard .amt{font-size:44px;font-weight:900;letter-spacing:-1px;margin:2px 0}
@@ -75,7 +77,8 @@ h2.sec{font-size:23px;color:#17302b;margin:20px 2px 8px}
 .alertcard{border:2px solid #f5c86e;background:#fffdf4}
 .prop{border:1.5px solid #bfe3d6;background:#f2faf6;border-radius:16px;padding:12px;margin:10px 0;animation:pop .3s both}
 .prop input{margin:4px 0}
-.ringwrap{display:flex;align-items:center;gap:14px;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px}
+.greet-date{font-size:13px;color:#cde8df;margin-top:14px}.greet-main{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.5px;line-height:1.15}.greet-main span{color:#f5a623}.greet-tag{color:#d7efe6;font-size:14.5px;margin-top:4px}
+.ringwrap{display:flex;align-items:center;gap:14px;margin-top:14px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#07332e;color:#fff;padding:12px 20px;border-radius:999px;z-index:120;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:pop .3s both;max-width:92vw;text-align:center}
 .editbox{border:1.5px dashed #f5a623;background:#fffdf4;border-radius:16px;padding:12px;margin:8px 0;animation:rise .35s both}
 
@@ -95,6 +98,8 @@ h2.sec{font-size:23px;color:#17302b;margin:20px 2px 8px}
 .cdd-opt.sel:hover,.cdd-opt.sel.active{background:#0e7a63}
 .cdd-opt .tick{color:#f5a623;font-weight:900}
 select.cdd-native{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.plan{border-radius:18px;padding:18px;border:1.5px solid #e8e0ca;background:#fffdf7}.plan.dark{background:linear-gradient(150deg,#07332e,#0b5a4a 70%,#0e7a63);color:#fff;border-color:#0b5a4a;box-shadow:0 14px 30px rgba(7,51,46,.3)}.plan .price{font-size:34px;font-weight:900;margin:6px 0}.plan ul{margin:8px 0;padding-left:18px;line-height:1.7;font-size:14px}.plan .small{color:inherit;opacity:.85}
+@media(max-width:560px){.plan-grid{grid-template-columns:1fr}}
 .expgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media(max-width:560px){.expgrid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -133,66 +138,74 @@ select.cdd-native{position:absolute!important;opacity:0!important;pointer-events
 </div>
 
 <div id="app" class="hide">
- <div id="heroBox" class="hero">
+ <div id="heroBox" class="hero"><div class="hero-inner">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
    <div style="display:flex;gap:10px;align-items:center"><div class="logo" style="width:44px;height:44px;font-size:21px">🧭</div>
-   <div><b style="font-size:22px;color:#fff">LifePilot <span class="amber-t">AI</span></b><div class="small" style="color:#cde8df" id="greet"></div></div></div>
+   <div><b style="font-size:22px;color:#fff">LifePilot <span class="amber-t">AI</span></b><div class="small" style="color:#cde8df" id="planTag"></div></div></div>
    <div class="lang"><button data-l="en" onclick="setLang('en')">EN</button><button data-l="hi" onclick="setLang('hi')">हिन्दी</button><button data-l="mr" onclick="setLang('mr')">मराठी</button></div>
   </div>
+  <div class="greet-date" id="greetDate"></div><div class="greet-main" id="greet"></div><div class="greet-tag">Your day, piloted — speak naturally, organise your day, stay in control.</div>
   <div class="stats">
-   <div class="stat"><b id="stToday">0</b><span data-t="today">Today</span></div>
-   <div class="stat"><b id="stOver">0</b><span data-t="overdue">Overdue</span></div>
-   <div class="stat"><b id="stSpend">₹0</b><span data-t="spent">Spent this month</span></div>
+   <div class="stat"><span data-t="today">Today</span><b id="stToday">0</b><span>tasks due</span></div>
+   <div class="stat"><span data-t="overdue">Overdue</span><b id="stOver">0</b><span>need attention</span></div>
+   <div class="stat"><span data-t="spent">Spent this month</span><b id="stSpend">₹0</b><span id="stOpen">open tasks</span></div>
   </div>
-  <div class="ringwrap">
+  <div class="ringwrap"><button class="amber" onclick="speakBriefing()">🔊 <span data-t="listen">Listen briefing</span></button>
    <svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="7"/><circle id="ring" cx="31" cy="31" r="26" fill="none" stroke="#f5a623" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 31 31)" style="transition:stroke-dashoffset 1s"/></svg>
-   <div><b id="ringPct" style="font-size:20px">0%</b><div class="small" style="color:#d7efe6" data-t="ring">tasks complete</div></div>
+   <div style="flex:1"><b id="ringPct" style="font-size:20px">0%</b><div class="small" style="color:#d7efe6" data-t="ring">tasks complete</div></div>
   </div>
- </div>
+ </div></div>
 
  <div class="wrap">
   <section id="pg-home">
-   <div class="card"><h3>🤖 <span data-t="assistant">AI Assistant</span></h3>
+   <div class="card" style="grid-area:assist"><h3><span data-t="assistant">AI Assistant</span></h3>
     <p class="small" data-t="assHint">Type naturally — preview dikhega, confirm ke baad hi save hoga.</p>
     <textarea id="cmd" rows="2" placeholder="Pay rent Friday and spent 450 on groceries"></textarea>
     <button onclick="parseCmd()">✨ <span data-t="understand">Understand</span></button>
     <button class="ghost" id="micBtn" onclick="voiceIn()" title="Voice">🎙️</button>
+    <div style="margin-top:10px">${''}<span class="chip" onclick="exCmd(this)">Pay rent on Friday and spent 450 on groceries</span><span class="chip" onclick="exCmd(this)">Remind me tomorrow 9am to call the bank</span><span class="chip" onclick="exCmd(this)">Kal subah 8 baje gym jana hai, aur 200 ka petrol dala</span><span class="chip" onclick="exCmd(this)">Add task: submit project report by Monday, high priority</span></div>
     <div id="proposals"></div>
    </div>
-   <div class="card"><h3>✨ <span data-t="smart">Smart plan for today</span></h3><div id="planBox" class="small"></div>
+   <div class="card" style="grid-area:smart"><h3><span data-t="smart">Smart plan for today</span></h3><p class="small">One tap orders your open tasks and reminders into a realistic plan for the rest of today.</p><div id="planBox" class="small"></div>
     <button class="amber" onclick="smartPlan()">Plan my day</button>
     <button class="ghost" onclick="speakBriefing()">🔊 <span data-t="listen">Listen briefing</span></button></div>
-   <div class="card alertcard" id="alertCardHome"></div>
-   <div class="card"><h3 data-t="coming">Coming up</h3><div id="coming"></div></div>
+   <div class="card alertcard alert-slot"></div>
+   <div class="card" style="grid-area:coming"><div style="display:flex;justify-content:space-between;align-items:center"><h3 data-t="coming">Coming up</h3><a class="small" style="cursor:pointer;color:#0b6b54;font-weight:700" onclick="page('tasks')">All tasks →</a></div><div id="coming"></div></div>
   </section>
 
   <section id="pg-tasks" class="hide">
+   <div class="card alertcard alert-slot"></div>
    <div class="pagehead"><div class="brand"><span class="logo" style="width:28px;height:28px;font-size:13px">🧭</span>LifePilot&nbsp;<span class="amber-t">AI</span></div><span class="pagepill">Tasks</span></div>
-   <div style="margin:10px 0" id="taskFilters"></div>
-   <div class="card"><h3>+ Add task</h3>
-    <input id="tTitle" placeholder="Task title"><input id="tDue" type="datetime-local">
-    <select id="tPri"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
-    <select id="tCat"><option>General</option><option>Work</option><option>Bills</option><option>Health</option><option>Family</option><option>Shopping</option><option>Travel</option><option>Other</option></select>
-    <select id="tAssign"><option value="">Assign to (optional)</option></select>
-    <select id="tRepeat"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+   <div style="margin:10px 0;grid-area:filters" id="taskFilters"></div>
+   <h2 class="sec">Add task</h2>
+   <div class="card" style="grid-area:addtask">
+    <label class="lab">TITLE *</label><input id="tTitle" placeholder="e.g. Pay electricity bill">
+    <div class="expgrid"><div><label class="lab">DUE</label><input id="tDue" type="datetime-local"></div>
+    <div><label class="lab">PRIORITY</label><select id="tPri"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></div>
+    <div><label class="lab">CATEGORY</label><select id="tCat"><option>General</option><option>Work</option><option>Bills</option><option>Health</option><option>Family</option><option>Shopping</option><option>Travel</option><option>Other</option></select></div>
+    <div><label class="lab">REPEATS</label><select id="tRepeat"><option value="none">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div></div>
+    <label class="lab">ASSIGN TO (FAMILY)</label><select id="tAssign"><option value="">Me</option></select>
     <input id="tNotes" placeholder="Notes (optional)">
-    <button onclick="addTask()">+ Add Task</button></div>
-   <div class="card"><h3>⏰ Add reminder</h3>
-    <input id="rTitle" placeholder="Reminder title"><input id="rAt" type="datetime-local">
-    <select id="rRepeat"><option value="none">No repeat</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
-    <button class="amber" onclick="addReminder()">⏰ Add Reminder</button></div>
-   <div class="card"><h3>All tasks</h3><div id="taskList"></div></div>
-   <div class="card"><h3>Reminders</h3><div id="remList"></div></div>
+    <button class="bigbtn" onclick="addTask()">+ Add task</button></div>
+   <h2 class="sec">Reminders</h2>
+   <div class="card" style="grid-area:addrem">
+    <label class="lab">REMIND ME TO *</label><input id="rTitle" placeholder="e.g. Take medicine">
+    <div class="expgrid"><div><label class="lab">AT</label><input id="rAt" type="datetime-local"></div>
+    <div><label class="lab">REPEATS</label><select id="rRepeat"><option value="none">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div></div>
+    <button class="bigbtn" onclick="addReminder()">Set reminder</button>
+    <p class="small">When the time comes, LifePilot rings with your chosen alert sound — keep the app open. For medicine-time alerts, keep LifePilot open.</p></div>
+   <div class="card" style="grid-area:tasklist"><h3>All tasks</h3><div id="taskList"></div></div>
+   <div class="card" style="grid-area:remlist"><h3>Reminders</h3><div id="remList"></div></div>
   </section>
 
   <section id="pg-money" class="hide">
-   <div class="card alertcard" id="alertCardMoney"></div>
+   <div class="card alertcard alert-slot"></div>
    <div class="pagehead"><div class="brand"><span class="logo" style="width:28px;height:28px;font-size:13px">🧭</span>LifePilot&nbsp;<span class="amber-t">AI</span></div><span class="pagepill">Money</span></div>
    <div class="spentcard" id="spentCard"></div>
-   <h2 class="sec">Where it went</h2>
-   <div id="catBox"></div>
-   <h2 class="sec">Add expense</h2>
-   <div class="card">
+   <h2 class="sec" style="grid-area:whereH">Where it went</h2>
+   <div id="catBox" style="grid-area:cat"></div>
+   <h2 class="sec" style="grid-area:addH">Add expense</h2>
+   <div class="card" style="grid-area:addexp">
     <div class="expgrid">
      <div><label class="lab">AMOUNT ₹ *</label><input id="xAmt" type="number" placeholder="450"></div>
      <div><label class="lab">CATEGORY</label><select id="xCat"><option>Groceries</option><option>Food</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Entertainment</option><option>Petrol</option><option>Rent</option><option>Medicine</option><option>Other</option></select></div>
@@ -200,42 +213,50 @@ select.cdd-native{position:absolute!important;opacity:0!important;pointer-events
      <div><label class="lab">NOTE</label><input id="xNote" placeholder="Note (optional)"></div>
     </div>
     <button class="bigbtn" onclick="addExpense()">+ Add expense</button></div>
-   <h2 class="sec">History</h2>
-   <div class="card"><div id="expList"></div></div>
+   <h2 class="sec" style="grid-area:histH">History</h2>
+   <div class="card" style="grid-area:hist"><div id="expList"></div></div>
   </section>
 
   <section id="pg-family" class="hide">
+   <div class="card alertcard alert-slot"></div>
    <div class="pagehead"><div class="brand"><span class="logo" style="width:28px;height:28px;font-size:13px">🧭</span>LifePilot&nbsp;<span class="amber-t">AI</span></div><span class="pagepill">Family</span></div>
-   <div class="card"><h3>👨‍👩‍👧 Family members</h3>
-    <p class="small">Member add karo, phir tasks unhe assign kar sakte ho.</p>
-    <input id="fName" placeholder="Family member name"><button onclick="addFamily()">+ Add Member</button><div id="famList"></div></div>
+   <h2 class="sec">Family &amp; household</h2><p class="small" style="margin:0 2px 10px">Add the people you share a home with. Assign shared chores and errands to them from the Tasks tab, and see who's carrying what.</p>
+   <div class="card">
+    <label class="lab">NAME *</label><input id="fName" placeholder="e.g. Mansi"><div class="expgrid"><div><label class="lab">RELATION</label><input id="fRel" placeholder="Wife, Mother, Brother…"></div><div><label class="lab">ROLE</label><select id="fRole"><option>Member — can add &amp; complete</option><option>Viewer — can only see</option><option>Admin — full access</option></select></div></div><button class="bigbtn" onclick="addFamily()">+ Add member</button><div id="famList"></div></div>
   </section>
 
   <section id="pg-more" class="hide">
+   <div class="card alertcard alert-slot"></div>
    <div class="pagehead"><div class="brand"><span class="logo" style="width:28px;height:28px;font-size:13px">🧭</span>LifePilot&nbsp;<span class="amber-t">AI</span></div><span class="pagepill">More</span></div>
-   <div class="card"><h3>⭐ LifePilot Premium</h3>
-    <div class="row"><span>Free</span><b>₹0</b></div>
-    <div class="row"><span>Premium — voice, family sharing, smart planning</span><b>₹149/month</b></div>
-    <p class="small">Pilot mode: abhi payment nahi lega. Gateway public launch se pehle connect hoga.</p>
-    <button class="amber" onclick="setPlan()">Try Premium (pilot)</button></div>
-   <div class="card"><h3>Profile &amp; settings</h3>
-    <div id="acct" class="small" style="margin-bottom:8px"></div>
+   <div class="card"><div id="acctCard"></div><button class="danger" style="width:100%;border:1.5px solid #f3b8b8" onclick="logout()">↪ Logout</button><p class="small">Logout ke baad login page aayega — mobile OTP ya email/password se dobara login kar sakte ho. Tumhara tasks, reminders, expenses sab safe rahenge.</p></div>
+   <h2 class="sec">LifePilot Premium</h2><div>
+    <div class="plan-grid">
+     <div class="plan"><b>Free</b><div class="price">₹0</div>
+      <ul><li>Tasks, reminders &amp; expenses</li><li>AI commands with confirmation</li><li>Daily briefing</li><li>English · हिन्दी · मराठी</li></ul>
+      <p class="small" id="freePlanNote">Your current plan</p></div>
+     <div class="plan dark"><b>Premium ⭐</b><div class="price">₹149<span style="font-size:15px;font-weight:600">/month</span></div>
+      <ul><li>Everything in Free</li><li>Voice assistant &amp; spoken briefing</li><li>Smart daily planning</li><li>Family management</li><li>Budget &amp; spending insights</li></ul>
+      <button class="amber" style="width:100%" onclick="setPlan()">Upgrade to Premium</button></div>
+    </div>
+    <p class="small">Pilot build: upgrading switches your plan instantly and no payment is taken. Payment gateway connects before public launch.</p></div>
+   <div class="card" style="grid-area:settings"><h2 class="sec" style="margin-top:4px">Profile &amp; settings</h2><p class="small">Signup me jo naam diya tha, yahi settings har account ke liye alag save hoti hain.</p>
     <label class="lab">DISPLAY NAME</label><input id="sName" placeholder="Display name">
-    <label class="lab">LANGUAGE</label>
-    <select id="sLang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
-    <label class="lab">CURRENCY</label><select id="sCurrency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select>
-    <label class="lab">TIMEZONE</label><select id="sTz"><option>Asia/Kolkata</option><option>Asia/Dubai</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option><option>UTC</option></select>
-    <label class="lab">MONTHLY BUDGET ₹</label><input id="sBudget" type="number">
-    <label class="lab">QUIET HOURS</label>
-    <div style="display:flex;gap:8px"><input id="sQuietFrom" type="time" value="22:00"><input id="sQuietTo" type="time" value="07:00"></div>
+    <div class="expgrid"><div><label class="lab">LANGUAGE</label>
+    <select id="sLang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></div>
+    <div><label class="lab">CURRENCY</label><select id="sCurrency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select></div>
+    <div><label class="lab">TIMEZONE</label><select id="sTz"><option>Asia/Kolkata</option><option>Asia/Dubai</option><option>Asia/Singapore</option><option>Europe/London</option><option>America/New_York</option><option>UTC</option></select></div>
+    <div><label class="lab">MONTHLY BUDGET ₹</label><input id="sBudget" type="number"></div>
+    <div><label class="lab">QUIET HOURS FROM</label><input id="sQuietFrom" type="time" value="22:00"></div>
+    <div><label class="lab">QUIET HOURS TO</label><input id="sQuietTo" type="time" value="07:00"></div></div>
     <label class="small"><input type="checkbox" id="sNotif" style="width:auto" checked> Notifications on</label><br>
-    <button onclick="saveSettings()" style="margin-top:10px">Save settings</button>
+    <button class="bigbtn" onclick="saveSettings()">Save settings</button>
     <hr style="border:0;border-top:1px solid #f0e7d2;margin:16px 0">
-    <button class="ghost" onclick="exportData()">⬇ Export data (JSON)</button>
-    <button class="danger" onclick="if(confirm('Saara data delete?'))api('deleteAll').then(()=>{toast('Data delete ho gaya');load()})">Delete all data</button>
     <button class="danger" onclick="if(confirm('Account delete?'))api('deleteAccount').then(()=>{localStorage.removeItem('lp_token');location.reload()})">Delete account</button>
-    <hr style="border:0;border-top:1px solid #f0e7d2;margin:16px 0">
-    <button onclick="logout()">Logout</button></div>
+</div>
+   <h2 class="sec">Your data</h2>
+   <div class="card"><button class="ghost" style="width:100%" onclick="exportData()">⬇ Export all data (JSON)</button>
+    <button class="danger" style="width:100%;margin-top:10px;border:1.5px solid #f3b8b8" onclick="if(confirm('Saara data delete?'))api('deleteAll').then(()=>{toast('Data delete ho gaya');load()})">Delete all my data</button></div>
+   <p class="small" style="text-align:center">LifePilot AI · Phase 1 Foundation (dashboard, tasks, expenses) · Phase 2 AI Intelligence (natural-language commands, smart planning) · Phase 3 Startup (voice, हिन्दी/मराठी, premium, family). Nothing is saved until you confirm it.</p>
   </section>
  </div>
 
@@ -279,7 +300,6 @@ async function verifyOtp(){try{const j=await api('verifyOtp',{mobile:$('mNum').v
 async function emailAuth(a){try{const j=await api(a,{email:$('eMail').value,password:$('ePw').value,name:$('eName').value});if(j.signup){authMode('login');msg('Signup ho gaya! Ab Login karo.');}else{localStorage.setItem('lp_token',j.token);enter();}}catch(e){msg(e.message)}}
 async function logout(){await api('logout').catch(()=>{});localStorage.removeItem('lp_token');location.reload();}
 function page(p){curPage=p;['home','tasks','money','family','more'].forEach(x=>$('pg-'+x).classList.toggle('hide',x!==p));
- $('heroBox').classList.toggle('hide',p!=='home');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
  window.scrollTo({top:0});}
 async function enter(){$('auth').classList.add('hide');$('app').classList.remove('hide');await load();setInterval(checkReminders,30000);checkReminders();}
@@ -290,7 +310,7 @@ function countUp(el,val,prefix=''){let s=null;function f(ts){if(!s)s=ts;const p=
 const SOUNDS=[['beep','🔔 Classic beep'],['chime','🎐 Gentle chime'],['bell','🛎️ Temple bell'],['tune','🎵 Ringtone tune'],['alarm','🚨 Loud alarm'],['vibration','📳 Vibration only'],['silent','🔇 Silent (banner)']];
 function alertCardHTML(){
  const cur=(S.user.settings&&S.user.settings.alertSound)||'beep';
- return `<h3>🔔 Reminder alerts</h3>
+ return `<h3>🔔 Reminders: alerts need one tap</h3><p class="small">Browser notifications may be blocked — in-app banner + sound will still ring here. You can allow notifications in your browser settings.</p>
  <button onclick="enableAlerts()">🔔 Enable reminder alerts</button> <button class="ghost" onclick="testAlert()">Test alert</button>
  <p class="small" style="margin:14px 0 6px"><b>Alert sound — tap to choose &amp; hear</b></p>
  <div>${SOUNDS.map(([k,n])=>`<span class="chip ${k===cur?'on':''}" onclick="chooseSound('${k}')">${n} <span class="play">▶</span>${k===cur?' ✓':''}</span>`).join('')}</div>
@@ -300,7 +320,10 @@ function alertCardHTML(){
 function render(){
  document.querySelectorAll('[data-t]').forEach(e=>{if(T[lang][e.dataset.t])e.textContent=T[lang][e.dataset.t];});
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
- $('greet').textContent='Namaskar, '+(S.user.name||'')+' · '+(S.user.plan==='premium'?'⭐ Premium':'Free');
+ const _h=new Date().getHours(),_g=_h<12?'Good morning':_h<17?'Good afternoon':'Good evening';
+ $('greetDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+ $('greet').innerHTML=_g+', <span>'+esc(S.user.name||'friend')+'.</span>';
+ $('planTag').textContent=S.user.plan==='premium'?'⭐ PREMIUM PLAN':'FREE PLAN';
  const todayStr=new Date().toDateString(),now=new Date();
  const open=S.tasks.filter(t=>!t.done);
  countUp($('stToday'),open.filter(t=>t.due&&new Date(t.due).toDateString()===todayStr).length);
@@ -308,22 +331,21 @@ function render(){
  const m=new Date().toISOString().slice(0,7);
  const monthExp=S.expenses.filter(e=>e.date.startsWith(m));
  const spent=monthExp.reduce((a,e)=>a+e.amountPaise,0)/100;
- countUp($('stSpend'),spent,'₹');
+ countUp($('stSpend'),spent,'₹');$('stOpen').textContent=open.length+' open tasks';
  const pctDone=S.tasks.length?Math.round(S.tasks.filter(t=>t.done).length/S.tasks.length*100):0;
  $('ring').style.strokeDashoffset=163.4*(1-pctDone/100);$('ringPct').textContent=pctDone+'%';
- $('alertCardHome').innerHTML=alertCardHTML();
- $('alertCardMoney').innerHTML=alertCardHTML();
+ document.querySelectorAll('.alert-slot').forEach(el=>el.innerHTML=alertCardHTML());
  const items=[...open.map(t=>({k:'task',...t,when:t.due})),...S.reminders.filter(r=>!r.done).map(r=>({k:'rem',...r,when:r.at}))].sort((a,b)=>(a.when||'9999')<(b.when||'9999')?-1:1).slice(0,8);
  $('coming').innerHTML=items.length?items.map(i=>`<div class="row"><div>${i.k==='rem'?'⏰':'✅'} <b>${esc(i.title)}</b><div class="small">${esc(i.category||'')} ${fmtDate(i.when)} ${i.assignee?'· '+esc(i.assignee):''}</div></div><button class="ghost" onclick="editItem('${i.k}','${i.id}')">✎ ${T[lang].edit}</button></div><div id="edit-${i.k}-${i.id}"></div>`).join(''):'<p class="small">Kuch nahi hai. Assistant me type karke add karo!</p>';
  // tasks + filters
- const filters=[['all','All'],['today','Today'],['overdue','Overdue'],['done','Done']];
+ const filters=[['all','All'],['today','Today'],['overdue','Upcoming'],['done','Done']];
  $('taskFilters').innerHTML=filters.map(([k,n])=>`<span class="chip ${taskFilter===k?'on':''}" onclick="taskFilter='${k}';render()">${n}</span>`).join('');
  let shown=S.tasks;
  if(taskFilter==='today')shown=S.tasks.filter(t=>!t.done&&t.due&&new Date(t.due).toDateString()===todayStr);
- if(taskFilter==='overdue')shown=S.tasks.filter(t=>!t.done&&t.due&&new Date(t.due)<now);
+ if(taskFilter==='overdue')shown=S.tasks.filter(t=>!t.done&&t.due&&new Date(t.due)>=now);
  if(taskFilter==='done')shown=S.tasks.filter(t=>t.done);
- $('taskList').innerHTML=shown.map(t=>`<div class="row"><div><input type="checkbox" style="width:auto" ${t.done?'checked':''} onchange="api('toggleTask',{id:'${t.id}'}).then(load)"> <b style="${t.done?'text-decoration:line-through':''}">${esc(t.title)}</b><div class="small">${esc(t.category)} · ${t.priority} ${fmtDate(t.due)} ${t.repeat&&t.repeat!=='none'?'· '+t.repeat:''} ${t.assignee?'· '+esc(t.assignee):''} ${t.notes?'· '+esc(t.notes):''}</div></div><span><button class="ghost" onclick="editItem('task','${t.id}')">✎ ${T[lang].edit}</button> <button class="ghost" onclick="api('deleteTask',{id:'${t.id}'}).then(load)">🗑</button></span></div><div id="edit-task-${t.id}"></div>`).join('')||'<p class="small">No tasks</p>';
- $('remList').innerHTML=S.reminders.filter(r=>!r.done).map(r=>`<div class="row"><div>⏰ <b>${esc(r.title)}</b><div class="small">${fmtDate(r.at)} ${r.repeat!=='none'?'· '+r.repeat:''}</div></div><span><button class="ghost" onclick="editItem('rem','${r.id}')">✎ ${T[lang].edit}</button> <button class="ghost" onclick="api('deleteReminder',{id:'${r.id}'}).then(load)">🗑</button></span></div><div id="edit-rem-${r.id}"></div>`).join('')||'<p class="small">No reminders</p>';
+ $('taskList').innerHTML=shown.map(t=>`<div class="row"><div><input type="checkbox" style="width:auto" ${t.done?'checked':''} onchange="api('toggleTask',{id:'${t.id}'}).then(load)"> <b style="${t.done?'text-decoration:line-through':''}">${esc(t.title)}</b><div class="small">${esc(t.category)} · ${t.priority} ${fmtDate(t.due)} ${t.repeat&&t.repeat!=='none'?'· '+t.repeat:''} ${t.assignee?'· '+esc(t.assignee):''} ${t.notes?'· '+esc(t.notes):''}</div></div><span><button class="ghost" onclick="editItem('task','${t.id}')">✎ ${T[lang].edit}</button> <button class="ghost" onclick="api('deleteTask',{id:'${t.id}'}).then(load)">✕</button></span></div><div id="edit-task-${t.id}"></div>`).join('')||'<p class="small">No tasks</p>';
+ $('remList').innerHTML=S.reminders.filter(r=>!r.done).map(r=>`<div class="row"><div>⏰ <b>${esc(r.title)}</b><div class="small">${fmtDate(r.at)} ${r.repeat!=='none'?'· '+r.repeat:''}</div></div><span><button class="ghost" onclick="editItem('rem','${r.id}')">✎ ${T[lang].edit}</button> <button class="ghost" onclick="api('deleteReminder',{id:'${r.id}'}).then(load)">✕</button></span></div><div id="edit-rem-${r.id}"></div>`).join('')||'<p class="small">No reminders</p>';
  // money — exact Space layout
  const budget=(S.user.settings&&S.user.settings.budget)||30000;
  const todaySpent=S.expenses.filter(e=>e.date===new Date().toISOString().slice(0,10)).reduce((a,e)=>a+e.amountPaise,0)/100;
@@ -336,10 +358,10 @@ function render(){
   <div style="color:#d7efe6;margin-top:8px">₹${Math.max(0,budget-spent).toLocaleString('en-IN')} left this month</div>`;
  const cats={};monthExp.forEach(e=>cats[e.category]=(cats[e.category]||0)+e.amountPaise/100);
  $('catBox').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="catrow"><span>${esc(c)}</span><b>₹${v.toLocaleString('en-IN')}</b></div><div class="catbar"><i style="width:${spent?v/spent*100:0}%"></i></div>`).join('')||'<p class="small">Is mahine koi expense nahi.</p>';
- $('expList').innerHTML=S.expenses.slice(0,30).map(e=>`<div class="row"><div><b>₹${(e.amountPaise/100).toLocaleString('en-IN')}</b> ${esc(e.category)}<div class="small">${e.date} ${esc(e.note)}</div></div><button class="ghost" onclick="api('deleteExpense',{id:'${e.id}'}).then(load)">🗑</button></div>`).join('')||'<p class="small">No expenses</p>';
- $('famList').innerHTML=S.family.map(f=>{const n=S.tasks.filter(t=>t.assignee===f.name&&!t.done).length;return `<div class="row"><span>👤 <b>${esc(f.name)}</b> <span class="small">${n} open tasks</span></span><button class="ghost" onclick="api('deleteFamily',{id:'${f.id}'}).then(load)">🗑</button></div>`;}).join('')||'<p class="small">Family member add karo, tasks assign kar sakte ho.</p>';
- $('tAssign').innerHTML='<option value="">Assign to (optional)</option>'+S.family.map(f=>`<option>${esc(f.name)}</option>`).join('');
- $('acct').innerHTML=`<span class="logo" style="width:28px;height:28px;font-size:13px;vertical-align:middle">🧭</span> <b>${esc(S.user.name||'')}</b> ${esc(S.user.mobile||S.user.email||'')} · ${S.user.plan||'free'}`;
+ $('expList').innerHTML=S.expenses.slice(0,30).map(e=>`<div class="row"><div><b>${esc(e.note||e.category)}</b><div class="small">${esc(e.category)} · ${new Date(e.date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</div></div><b>₹${(e.amountPaise/100).toLocaleString('en-IN')}</b><button class="ghost" onclick="api('deleteExpense',{id:'${e.id}'}).then(load)">✕</button></div>`).join('')||'<p class="small">No expenses</p>';
+ $('famList').innerHTML=S.family.map(f=>{const n=S.tasks.filter(t=>t.assignee===f.name&&!t.done).length;return `<div class="row"><span style="display:flex;gap:10px;align-items:center"><span class="logo" style="width:36px;height:36px;font-size:15px">${esc(f.name.charAt(0).toUpperCase())}</span><span><b>${esc(f.name)}</b><div class="small">Member · ${n} open task${n===1?'':'s'}</div></span></span><button class="ghost" onclick="api('deleteFamily',{id:'${f.id}'}).then(load)">✕</button></div>`;}).join('')||'<p class="small">Family member add karo, tasks assign kar sakte ho.</p>';
+ $('tAssign').innerHTML='<option value="">Me</option>'+S.family.map(f=>`<option>${esc(f.name)}</option>`).join('');
+ $('acctCard').innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="logo" style="width:44px;height:44px;font-size:19px">${esc((S.user.name||'L').charAt(0).toUpperCase())}</span><span><b style="font-size:18px">${esc(S.user.name||'')}</b><div class="small">${esc(S.user.mobile?'+91 '+S.user.mobile:(S.user.email||''))} · ${S.user.plan==='premium'?'Premium':'Free'} plan</div></span></div>`;
  $('sName').value=S.user.name||'';$('sBudget').value=budget;$('sLang').value=lang;
  const st=S.user.settings||{};
  $('sCurrency').value=st.currency||'INR';$('sTz').value=st.timezone||'Asia/Kolkata';
@@ -410,6 +432,7 @@ function parseText(text){
  }
  return out;
 }
+function exCmd(el){$('cmd').value=el.textContent;parseCmd();}
 function parseCmd(){
  const text=$('cmd').value.trim();
  if(!text){toast('Pehle kuch type karo, jaise: spent 450 on groceries');return;}
